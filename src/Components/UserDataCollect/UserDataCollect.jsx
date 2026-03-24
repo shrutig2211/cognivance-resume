@@ -7,7 +7,7 @@ import {
 import ResumeContext from '../../Context/ResumeContext';
 
 const UserDataCollect = () => {
-    const { themeData, checkAward, setCheckAward, setThemeData, checkProj, checkWork, setCheckProj, setCheckWork } = useContext(ResumeContext);
+    const { checkAward, setCheckAward, setThemeData, checkProj, checkWork, setCheckProj, setCheckWork } = useContext(ResumeContext);
 
     const [projectCount, setProjectCount] = useState(0);
     const [educationCount, setEducationCount] = useState(0);
