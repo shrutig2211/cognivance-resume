@@ -3,13 +3,12 @@ import { IoMdCloudUpload } from 'react-icons/io';
 import { 
     FormControl, Input, Heading, Textarea, Button, Switch, 
     Box, Tabs, TabList, TabPanels, Tab, TabPanel, Flex, Text, 
-    useColorModeValue, FormErrorMessage, useToast 
+    useColorModeValue, FormErrorMessage 
 } from '@chakra-ui/react';
 import ResumeContext from '../../Context/ResumeContext';
 
 const UserDataCollect = () => {
     const { checkAward, setCheckAward, setThemeData, checkProj, checkWork, setCheckProj, setCheckWork } = useContext(ResumeContext);
-    const toast = useToast();
 
     // States for counts
     const [projectCount, setProjectCount] = useState(0);
@@ -31,7 +30,7 @@ const UserDataCollect = () => {
     const borderColor = useColorModeValue('gray.200', 'gray.600');
     const sectionBg = useColorModeValue('gray.50', 'gray.700'); 
 
-    // Validation Logic with Toasts
+    // Validation Logic
     const validateField = (name, value, id = null) => {
         let error = "";
         const fieldKey = id || name;
@@ -39,34 +38,18 @@ const UserDataCollect = () => {
         if (!value || value.trim() === "") {
             error = "This field is required";
         } else {
+            // Check for valid email
             if (name === 'email' && !/\S+@\S+\.\S+/.test(value)) {
                 error = "Invalid email format";
-                // Prevent duplicate toasts while typing
-                if (!toast.isActive('email-toast')) {
-                    toast({
-                        id: 'email-toast',
-                        title: "Invalid Email",
-                        description: "Please enter a valid email address (e.g., name@example.com)",
-                        status: "warning",
-                        duration: 3000,
-                        isClosable: true,
-                        position: "top-right"
-                    });
-                }
             }
+            // Check for valid phone
             if (name === 'phone' && !/^[0-9+ \-()]{10,15}$/.test(value)) {
                 error = "Invalid phone number";
-                if (!toast.isActive('phone-toast')) {
-                    toast({
-                        id: 'phone-toast',
-                        title: "Check Phone Number",
-                        description: "Please use a valid format (10-15 digits).",
-                        status: "warning",
-                        duration: 3000,
-                        isClosable: true,
-                        position: "top-right"
-                    });
-                }
+            }
+            // NO NUMBERS check for text-only fields (Name & Profile Title)
+            // The \d regex checks if ANY digit exists in the string
+            if ((name === 'name' || name === 'profile') && /\d/.test(value)) {
+                error = "This field cannot contain numbers";
             }
         }
 
